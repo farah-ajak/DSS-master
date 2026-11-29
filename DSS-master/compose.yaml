@@ -10,7 +10,7 @@ services:
     #Build the image
     build:
       #File path
-      context: "Second Assignment/server/Third Assignment"
+      context: ./data-service/database
       #Dockerfile
       dockerfile: Containerfile_database
     image: dss-influx:latest
@@ -24,7 +24,7 @@ services:
   #start after dss-influx
   dss-rest:
     build:
-      context: "Second Assignment/server"
+      context: ./data-service/server
       dockerfile: Containerfile_server
     image: dss-rest:latest
     container_name: dss-rest
@@ -40,7 +40,7 @@ services:
   #start after dss-rest
   maschine-01:
     build:
-      context: "First Assignment"
+      context: ./simulations/machine-01
       dockerfile: Containerfile_s_s
     image: maschine-01:latest
     container_name: maschine-01
@@ -53,7 +53,7 @@ services:
   #start after dss-rest
   maschine-02:
     build:
-      context: "Second Assignment"
+      context: ./simulations/machine-02
       dockerfile: Containerfile_cos
     image: maschine-02:latest
     container_name: maschine-02
