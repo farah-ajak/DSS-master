@@ -66,7 +66,31 @@ def write_to_influxdb(data):
 
         response.raise_for_status()
 
+    #Replace with other print befehle for better error handling 
+    #except requests.RequestException as error:
+        #raise DatabaseError("InfluxDB write failed") from error
+
+    except requests.HTTPError as error:
+        raise DatabaseError(
+            f"InfluxDB HTTP error: "
+            f"{error.response.status_code} - "
+            f"{error.response.text}"
+        ) from error
+
+    except requests.ConnectionError as error:
+        raise DatabaseError(
+            f"InfluxDB connection failed: {error}"
+        ) from error
+
+    except requests.Timeout as error:
+        raise DatabaseError(
+            "InfluxDB request timed out"
+        ) from error
+
     except requests.RequestException as error:
-        raise DatabaseError("InfluxDB write failed") from error
+        raise DatabaseError(
+            f"InfluxDB write failed: {error}"
+        ) from error
+    
 
     print(f"InfluxDB: measurement stored: {line}")
