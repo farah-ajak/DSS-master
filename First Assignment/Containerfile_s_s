@@ -1,9 +1,14 @@
+# Erste Anweisung zum Erstellen eines Container-Images
 FROM docker.io/library/python:3.12-alpine
 
+# Arbeitsverzeichnis (/app) im Container
 WORKDIR /app
 
+# Python-Bibliothek "requests" im Image installieren
 RUN pip install --no-cache-dir requests
 
+# Python-Skript "sensor_simulation.py" in das Arbeitsverzeichnis des Containers kopieren
 COPY sensor_simulation.py .
 
+# Startbefehl für den Container, um das Python-Skript auszuführen
 CMD ["python", "-u", "sensor_simulation.py"]

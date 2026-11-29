@@ -1,0 +1,7 @@
+# Geheimnisse (InfluxDB Token, Passwoerter) – niemals committen
+.env
+*.env
+
+# Python Cache-Dateien
+__pycache__/
+*.pyc

@@ -1,7 +1,7 @@
 # Libraries
 import math
 import time
-import csv
+# import csv
 import os
 import requests
 from datetime import datetime, timezone
@@ -23,49 +23,49 @@ REST_URL = os.getenv(
 sample = 0
 
 # CSV Datei erstellen und oeffnen
-with open("sensor_data_cos.csv", "w", newline="", encoding="utf-8") as file:
-    writer = csv.writer(file)
-    writer.writerow(["timestamp", "sample", "machine", "temperature"])
+# with open("sensor_data_cos.csv", "w", newline="", encoding="utf-8") as file:
+#    writer = csv.writer(file)
+#    writer.writerow(["timestamp", "sample", "machine", "temperature"])
 
     # Simulationsschleife
-    while True:
+while True:
 
-        # 1. Zeitstempel generieren
-        timestamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    # 1. Zeitstempel generieren
+    timestamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
-        # 2. Temperatur mit Cosinusfunktion berechnen
-        temperature = AVERAGE_TEMP + AMPLITUDE * math.cos(
-            2 * math.pi * sample / PERIOD
-        )
+    # 2. Temperatur mit Cosinusfunktion berechnen
+    temperature = AVERAGE_TEMP + AMPLITUDE * math.cos(
+        2 * math.pi * sample / PERIOD
+    )
 
-        # 3. Messdaten fuer REST API vorbereiten
-        measurement = {
-            "timestamp": timestamp,
-            "sample": sample,
-            "machine": MACHINE_NAME,
-            "temperature": round(temperature, 2)
-        }
+    # 3. Messdaten fuer REST API vorbereiten
+    measurement = {
+        "timestamp": timestamp,
+        "sample": sample,
+        "machine": MACHINE_NAME,
+        "temperature": round(temperature, 2)
+    }
 
         # 5. Messung in CSV Datei speichern
-        writer.writerow([
-            timestamp,
-            sample,
-            MACHINE_NAME,
-            f"{temperature:.2f}"
-        ])
-        file.flush()
+#        writer.writerow([
+#            timestamp,
+#           sample,
+#            MACHINE_NAME,
+#            f"{temperature:.2f}"
+#        ])
+ #       file.flush()
 
         # 6. HTTP POST: Messung an REST Server senden
-        try:
-            response = requests.post(
-                f"{REST_URL}/measurements",
-                json=measurement,
-                timeout=3
-            )
+    try:
+        response = requests.post(
+            f"{REST_URL}/measurements",
+            json=measurement,
+            timeout=3
+        )
 
-        except requests.exceptions.RequestException as error:
-            print(f"POST failed: {error}")
+    except requests.exceptions.RequestException as error:
+        print(f"POST failed: {error}")
 
         # 8. Zaehler erhoehen und eine Sekunde warten
-        sample += 1
-        time.sleep(1)
+    sample += 1
+    time.sleep(1)

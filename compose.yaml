@@ -1,0 +1,69 @@
+#A Compose file is to avoid manually starting each container in the terminal
+#The start order is set by "depends_on", not by the order of the services in this file:
+#   dss-influx -> dss-rest -> maschine-01 / maschine-02
+# We start the database container first to avoid losing measurement data
+
+#The services encompass the containers
+services:
+  # Define the InfluxDB service (depends on nothing, starts first)
+  dss-influx:
+    #Build the image
+    build:
+      #File path
+      context: "Second Assignment/server/Third Assignment"
+      #Dockerfile
+      dockerfile: Containerfile_database
+    image: dss-influx:latest
+    container_name: dss-influx
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8181:8181"
+    volumes:
+      - dss-influx-data:/var/lib/influxdb3/data
+
+  #start after dss-influx
+  dss-rest:
+    build:
+      context: "Second Assignment/server"
+      dockerfile: Containerfile_server
+    image: dss-rest:latest
+    container_name: dss-rest
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - INFLUXDB_URL=http://dss-influx:8181
+      - INFLUXDB3_AUTH_TOKEN=${INFLUXDB3_AUTH_TOKEN}
+    depends_on:
+      - dss-influx
+
+  #start after dss-rest
+  maschine-01:
+    build:
+      context: "First Assignment"
+      dockerfile: Containerfile_s_s
+    image: maschine-01:latest
+    container_name: maschine-01
+    restart: unless-stopped
+    environment:
+      - REST_URL=http://dss-rest:5000
+    depends_on:
+      - dss-rest
+
+  #start after dss-rest
+  maschine-02:
+    build:
+      context: "Second Assignment"
+      dockerfile: Containerfile_cos
+    image: maschine-02:latest
+    container_name: maschine-02
+    restart: unless-stopped
+    environment:
+      - REST_URL=http://dss-rest:5000
+    depends_on:
+      - dss-rest
+
+volumes:
+  # existing volume with the InfluxDB data and token
+  dss-influx-data:
+    external: true

@@ -1,0 +1,8 @@
+# InfluxDB 3 Core Basis-Image (gleiche Version wie die vorhandenen Daten)
+FROM docker.io/library/influxdb:3.12.2-core
+
+LABEL description="InfluxDB Zeitreihendatenbank für DSS"
+
+EXPOSE 8181
+
+CMD ["influxdb3", "serve", "--node-id=node0", "--object-store=file", "--data-dir=/var/lib/influxdb3/data", "--http-bind=0.0.0.0:8181"]

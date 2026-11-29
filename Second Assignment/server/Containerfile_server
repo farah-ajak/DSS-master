@@ -5,10 +5,10 @@ FROM docker.io/library/python:3.12-alpine
 WORKDIR /app
 
 # Flask installieren
-RUN pip install --no-cache-dir "Flask>=3.1,<4"
+RUN pip install --no-cache-dir "Flask>=3.1,<4" requests
 
 # REST Server Script in den Container kopieren
-COPY server.py .
+COPY ["server.py", "Third Assignment/database.py", "./"]
 
 # Port fuer REST API dokumentieren
 EXPOSE 5000
