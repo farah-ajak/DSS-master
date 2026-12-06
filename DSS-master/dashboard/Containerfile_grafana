@@ -1,0 +1,7 @@
+# Grafana OSS (Open Source) Basis-Image
+FROM docker.io/grafana/grafana:13.3.2
+
+LABEL description="Grafana Dashboard fuer DSS"
+
+# Grafana Weboberflaeche
+EXPOSE 3000

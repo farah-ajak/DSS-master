@@ -21,6 +21,24 @@ services:
     volumes:
       - dss-influx-data:/var/lib/influxdb3/data
 
+  dss-grafana:
+    build:
+      context: ./dashboard
+      dockerfile: Containerfile_grafana
+    image: dss-grafana:latest
+    container_name: dss-grafana
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD}
+      - INFLUXDB3_GRAFANA_TOKEN=${INFLUXDB3_GRAFANA_TOKEN}
+    volumes:
+      - dss-grafana-data:/var/lib/grafana
+    depends_on:
+      - dss-influx
+
   #start after dss-influx
   dss-rest:
     build:
@@ -67,3 +85,5 @@ volumes:
   # existing volume with the InfluxDB data and token
   dss-influx-data:
     external: true
+  dss-grafana-data:
+    
